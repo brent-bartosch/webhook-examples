@@ -145,10 +145,13 @@ supabase secrets set SUPABASE_SERVICE_ROLE_KEY=your_key
 ## Production Stats
 
 These handlers process real production workloads:
-- **47,000+ leads** collected and enriched
+- **59,573 webhook jobs** processed (Aug 2025 - Dec 2025)
+- **10,209 successfully completed** with data extraction
 - **15+ business categories** processed
 - **3 CRM integrations** built (Close, Day.ai, Twenty)
 - **99.9% uptime** on Supabase Edge Functions
+
+See `sample-logs/` for real activity data (PII redacted).
 
 ## Author
 

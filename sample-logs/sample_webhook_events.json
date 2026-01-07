@@ -1,0 +1,117 @@
+[
+  {
+    "_comment": "Sample BrightData webhook payload (redacted)",
+    "timestamp": "2025-12-30T23:29:20.000Z",
+    "source": "brightdata-facebook-webhook",
+    "event": {
+      "job_id": "sd_mjsus...",
+      "status": "completed",
+      "business_name": "[REDACTED]",
+      "data_extracted": {
+        "email_found": true,
+        "phone_found": true,
+        "website_found": true,
+        "followers": 2847,
+        "likes": 1923
+      }
+    },
+    "response": {
+      "status": "success",
+      "processed": 1,
+      "duration_ms": 234
+    }
+  },
+  {
+    "_comment": "Sample SmartLead → CRM webhook (redacted)",
+    "timestamp": "2025-12-28T14:22:15.000Z",
+    "source": "smartlead-crm-webhook",
+    "event": {
+      "event_type": "LEAD_CATEGORY_UPDATED",
+      "campaign_name": "[REDACTED] Campaign",
+      "lead_email": "[REDACTED]@business.com",
+      "old_category": "Lead",
+      "new_category": "Interested"
+    },
+    "actions_taken": {
+      "crm_lead_created": true,
+      "crm_lead_id": "lead_abc123...",
+      "opportunity_created": true,
+      "opportunity_value": 50000,
+      "task_created": true,
+      "note_created": true,
+      "emails_imported": 3
+    },
+    "enrichment": {
+      "supabase_match": true,
+      "fields_enriched": [
+        "business_name",
+        "primary_category",
+        "reference_city",
+        "website_url",
+        "facebook_url"
+      ]
+    },
+    "response": {
+      "status": "success",
+      "duration_ms": 1847
+    }
+  },
+  {
+    "_comment": "Sample webhook router fan-out (redacted)",
+    "timestamp": "2025-12-28T14:22:15.000Z",
+    "source": "smartlead-webhook-router",
+    "event": {
+      "event_type": "LEAD_CATEGORY_UPDATED",
+      "webhook_id": 12847293
+    },
+    "routing": {
+      "destinations_enabled": ["Close CRM", "Klaviyo"],
+      "results": [
+        {"name": "Close CRM", "success": true, "status": 200},
+        {"name": "Klaviyo", "success": true, "status": 200}
+      ]
+    },
+    "response": {
+      "status": "success",
+      "processing_id": "router_12847293_2025-12-28T14:22:15.000Z",
+      "duration_ms": 156
+    }
+  },
+  {
+    "_comment": "Sample error case (dead Facebook page)",
+    "timestamp": "2025-12-30T22:15:43.000Z",
+    "source": "brightdata-facebook-webhook",
+    "event": {
+      "job_id": "sd_error...",
+      "status": "error",
+      "business_name": "[REDACTED]",
+      "error_type": "dead_page",
+      "error_message": "This page isn't available"
+    },
+    "response": {
+      "status": "success",
+      "message": "Error recorded",
+      "duration_ms": 89
+    }
+  },
+  {
+    "_comment": "Batch webhook with multiple records",
+    "timestamp": "2025-12-30T18:45:00.000Z",
+    "source": "brightdata-facebook-webhook",
+    "event": {
+      "batch_size": 25,
+      "job_ids": ["sd_batch1...", "sd_batch2...", "...23 more"]
+    },
+    "results": {
+      "received": 25,
+      "processed": 23,
+      "errors": 2,
+      "with_email": 18,
+      "with_phone": 12
+    },
+    "response": {
+      "status": "success",
+      "duration_ms": 3421
+    }
+  }
+]
